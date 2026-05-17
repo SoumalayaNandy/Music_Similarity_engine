@@ -1,0 +1,21 @@
+# Block installers and archives in the root folder
+archive.zip
+Anaconda3*.exe
+
+# Block local data, models, and execution output folders completely
+Data/
+Models/
+anomaly output/
+Correct ouput/
+
+# Block the heavy generated database binaries inside the Notebook folder
+Notebook/*.npy
+Notebook/*.index
+Notebook/*.json
+Notebook/*.pickle
+Notebook/*.csv
+
+# Block python cache files and temporary recording artifacts
+**/__pycache__/
+**/*.pyc
+Notebook/recorded.wav

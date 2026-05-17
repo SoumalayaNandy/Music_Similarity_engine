@@ -1,0 +1,21 @@
+# Core Framework Foundations
+streamlit>=1.22.0
+audiorecorder>=0.0.8
+streamlit-webrtc>=0.45.0
+
+# Numerical Processing & Matrix Computing
+numpy>=1.22.0, <1.24.0
+pandas>=1.5.0
+faiss-cpu>=1.7.4
+
+# Audio Signal Processing Pipeline
+librosa>=0.10.0
+soundfile>=0.12.1
+scipy>=1.10.0
+
+# Visualizations & Plotting Infrastructure
+matplotlib>=3.7.0
+
+# Deep Learning Engine
+tensorflow>=2.11.0, <2.16.0
+tensorflow-hub>=0.13.0

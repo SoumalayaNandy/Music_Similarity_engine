@@ -1,0 +1,85 @@
+================================================================================
+MUSICAI PLATFORM - COMPLETE ENVIRONMENT SETUP & WORKFLOW WALKTHROUGH
+================================================================================
+
+Follow these explicit instructions in order to set up your package manager, isolate your execution environment, download the raw dataset, build the hybrid vector indices, and deploy the web user interface.
+
+--------------------------------------------------------------------------------
+STEP 1: PACKAGE MANAGER PROVISIONING (CONDA INITIALIZATION)
+--------------------------------------------------------------------------------
+If you do not have Anaconda or Miniconda installed on your local host system:
+1. Navigate to the official download mirror: https://docs.conda.io/en/latest/miniconda.html
+2. Download the appropriate executable bundle tailored for your operating system architecture.
+3. Execute the binary installer and step through the setup wizard prompts.
+4. Verify deployment integrity by launching a terminal window (or Anaconda Prompt on Windows) and executing:
+   
+   conda --version
+
+--------------------------------------------------------------------------------
+STEP 2: WORKSPACE ISOLATION CREATION
+--------------------------------------------------------------------------------
+Initialize a clean environment locked strictly to Python version 3.10 to guarantee compliance with the binary wheels required by TensorFlow and FAISS:
+
+   conda create --name musicai python=3.10 -y
+
+Once compilation finishes, toggle active runtime execution context into the new shell environment:
+
+   conda activate musicai
+
+Ensure the environment's localized pip binary is explicitly installed to manage Python wheels without breaking system package mappings:
+
+   conda install pip -y
+
+--------------------------------------------------------------------------------
+STEP 3: PROJECT DEPENDENCY COMPILATION
+--------------------------------------------------------------------------------
+Run the internal package installer to fetch and assemble the specialized deep learning, matrix math, and digital signal processing packages mapped inside the manifest file:
+
+   pip install -r requirements.txt
+
+--------------------------------------------------------------------------------
+STEP 4: DATASET ACQUISITION (FREE MUSIC ARCHIVE - FMA SMALL)
+--------------------------------------------------------------------------------
+The platform operates on the 'fma_small' corpus containing 8,000 tracks of 30-second audio files alongside official system metadata tracking matrices. Obtain these datasets using one of the following official channels:
+
+Option A: Downloading directly from GitHub Releases (Official)
+1. Navigate to the official FMA repository data release portal:
+   https://github.com/mdeff/fma
+2. Download the following two specific zip binaries from the Readme then data :
+   - `fma_small.zip` (~7.2 GB - containing the audio folders)
+   - `fma_metadata.zip` (~342 MB - containing tracks.csv)
+3. Extract both compressed archives into your local working file path.
+
+Option B: Downloading via Kaggle Mirror (Fast Multi-threaded Mirror)
+If your browser requests frequently time out on large GitHub asset streams, use the optimized Kaggle data mirror:
+1. Navigate to the Kaggle FMA Small dataset endpoint:
+   https://www.kaggle.com/datasets/geometryandtopology/fma-small
+2. Click the "Download" button to pull the consolidated asset bundle archive.
+3. Unzip the downloaded directory. Ensure that the internal track directories (numbered 000 through 155) sit directly inside a parent container folder named `fma_small`.
+
+--------------------------------------------------------------------------------
+STEP 5: PROJECT PATH ALIGNMENT
+--------------------------------------------------------------------------------
+Before triggering data ingestion pipelines, modify the global absolute path markers inside both 'build_database14.py' and 'app_v14_full.py' to map accurately to your localized file storage addresses:
+
+   DATASET_PATH = r"C:\Your\Actual\Path\To\fma_small"
+   METADATA_PATH = r"C:\Your\Actual\Path\To\fma_metadata\tracks.csv"
+
+--------------------------------------------------------------------------------
+STEP 6: HYBRID VECTOR MATRIX COMPILATION
+--------------------------------------------------------------------------------
+Execute the unified, single-pass pipeline script. This operation computes all four feature layers across your entire dataset, validates that each track meets the rigorous 1176-dimension standard, and compiles the fast flat L2 FAISS index:
+
+   python build_database14.py
+
+*CRITICAL RULES:* - Never attempt to patch feature arrays asynchronously using independent background runs ('build_database11.py' or 'build_database13.py'). 
+- If an audio file crashes a single standalone script and gets silently skipped via 'except: pass', your rows will shift out of alignment, completely breaking your track-to-metadata vector queries. 
+- Always treat 'build_database14.py' as your single, absolute source of truth.
+
+--------------------------------------------------------------------------------
+STEP 7: APPLICATION RUNTIME DEPLOYMENT
+--------------------------------------------------------------------------------
+Once the pipeline yields the completed index binary ('faiss_index14.index') and matching matrices, boot up the multi-tab web user interface via Streamlit:
+
+   streamlit run app_v14_full.py
+
